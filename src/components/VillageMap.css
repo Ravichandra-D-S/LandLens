@@ -1,0 +1,358 @@
+
+.village-map-section {
+  width: 100%;
+  margin: 24px 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #e1e8e4;
+  border-radius: 18px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgb(15 23 42 / 4%);
+}
+
+.village-map-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.village-map-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: #16805d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.village-map-heading h2 {
+  margin: 0 0 7px;
+  color: #111827;
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.village-map-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.village-map-count {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  color: #087647;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.village-map-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.village-map-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px;
+  background: #f8faf9;
+  border: 1px solid #e8eeeb;
+  border-radius: 12px;
+}
+
+.village-map-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  color: #087f5b;
+  background: #e2f5ec;
+  border-radius: 11px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.village-map-stat > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.village-map-stat strong {
+  color: #111827;
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.village-map-stat > div > span {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.village-map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.village-map-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 570px;
+  min-width: 0;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid #dbe4df;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.village-map-search > span {
+  color: #64748b;
+  font-size: 25px;
+}
+
+.village-map-search input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  color: #1f2937;
+  background: transparent;
+  border: none;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+}
+
+.village-map-search:focus-within {
+  border-color: #15966b;
+  box-shadow: 0 0 0 3px rgb(21 150 107 / 10%);
+}
+
+.village-map-search button,
+.village-map-clear-button {
+  padding: 7px 10px;
+  color: #087f5b;
+  background: #e9f8f0;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.village-map-result-count {
+  flex-shrink: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.village-map {
+  width: 100%;
+  height: 470px;
+  min-height: 320px;
+  background: #eef3ef;
+  border: 1px solid #e1e8e4;
+  border-radius: 13px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.village-map-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.village-map-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  box-sizing: border-box;
+  color: #fff;
+  background: #1769e8;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 3px 12px rgb(15 23 42 / 30%);
+  font-size: 13px;
+  font-weight: 800;
+  transition: transform 150ms ease;
+}
+
+.village-map-marker:hover {
+  transform: scale(1.1);
+}
+
+.village-map-popup {
+  min-width: 205px;
+  max-width: 270px;
+  color: #1f2937;
+}
+
+.village-map-popup-label {
+  color: #16805d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.village-map-popup h3 {
+  margin: 5px 0;
+  color: #111827;
+  font-size: 18px;
+}
+
+.village-map-popup p {
+  margin: 0 0 12px;
+  color: #64748b;
+}
+
+.village-map-popup-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 10px;
+  background: #f0fdf4;
+  border-radius: 8px;
+}
+
+.village-map-popup-summary strong {
+  color: #15803d;
+  font-size: 20px;
+}
+
+.village-map-popup-summary span {
+  color: #166534;
+  font-size: 12px;
+}
+
+.village-map-popup ul {
+  max-height: 200px;
+  overflow-y: auto;
+  padding-left: 18px;
+}
+
+.village-map-popup li {
+  margin: 12px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.village-map-popup li > div {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.village-map-status {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.village-map-status-verified {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.village-map-status-review {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.village-map-popup small {
+  display: block;
+  color: #92400e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.village-map-empty {
+  padding: 48px 20px;
+  text-align: center;
+  background: #f8faf9;
+  border: 1px dashed #cbd5e1;
+  border-radius: 13px;
+}
+
+.village-map-empty h3 {
+  margin: 0 0 10px;
+  color: #111827;
+}
+
+.village-map-empty p {
+  max-width: 560px;
+  margin: 0 auto 16px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.village-map-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.village-map-disclaimer > span {
+  color: #16805d;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .village-map-section {
+    padding: 15px;
+  }
+
+  .village-map-heading {
+    flex-direction: column;
+  }
+
+  .village-map-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .village-map-stat {
+    padding: 12px;
+  }
+
+  .village-map-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .village-map-search {
+    max-width: none;
+  }
+
+  .village-map {
+    height: 360px;
+  }
+}

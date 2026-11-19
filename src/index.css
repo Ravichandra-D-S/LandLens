@@ -1,20 +1,430 @@
 :root {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+  /* =========================================================
+     LandLens — Global Design System
+     ========================================================= */
+
+  /* Brand */
+  --primary: #176b4d;
+  --primary-hover: #12563e;
+  --primary-active: #0e4633;
+  --primary-soft: #e8f4ee;
+
+  --secondary: #176b87;
+  --secondary-hover: #125c73;
+  --secondary-soft: #e8f3f7;
+
+  /* Application backgrounds */
+  --background: #f6f8f7;
+  --background-soft: #f9fbfa;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f1f4f2;
+
+  /* Borders */
+  --border: #dfe6e2;
+  --border-light: #e9eeeb;
+  --border-strong: #cbd6d0;
+
+  /* Text */
+  --text-primary: #17211c;
+  --text-secondary: #52605a;
+  --text-muted: #74817b;
+  --text-disabled: #9aa59f;
+  --text-on-primary: #ffffff;
+
+  /* Status */
+  --success: #1f7a4d;
+  --success-soft: #eaf6ef;
+  --success-border: #cce7d6;
+
+  --warning: #a56800;
+  --warning-soft: #fff6df;
+  --warning-border: #f1dda8;
+
+  --error: #c43d3d;
+  --error-soft: #fff0f0;
+  --error-border: #f0cccc;
+
+  --info: #176b87;
+  --info-soft: #eaf5f8;
+  --info-border: #cbe3ea;
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(23, 33, 28, 0.04);
+  --shadow-sm:
+    0 1px 3px rgba(23, 33, 28, 0.06),
+    0 1px 2px rgba(23, 33, 28, 0.03);
+  --shadow-md:
+    0 6px 18px rgba(23, 33, 28, 0.07),
+    0 2px 6px rgba(23, 33, 28, 0.04);
+  --shadow-lg:
+    0 16px 40px rgba(23, 33, 28, 0.09),
+    0 4px 12px rgba(23, 33, 28, 0.04);
+
+  /* Layout */
+  --content-max-width: 1440px;
+  --sidebar-width: 252px;
+  --header-height: 68px;
+
+  /* Motion */
+  --transition-fast: 140ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 280ms ease;
+
+  /* Typography */
+  font-family:
+    Inter,
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
     sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+
+  color: var(--text-primary);
+  background: var(--background);
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* =========================================================
+   Base
+   ========================================================= */
+
 html {
   scroll-behavior: smooth;
+  min-width: 320px;
+  background: var(--background);
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--background);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* =========================================================
+   Box sizing
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   Typography
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   Form controls
+   ========================================================= */
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea,
+select {
+  font-size: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+textarea:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   Accessible focus states
+   ========================================================= */
+
+:focus-visible {
+  outline: 3px solid rgba(23, 107, 77, 0.22);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(23, 107, 77, 0.22);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   Links
+   ========================================================= */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================================
+   Media
+   ========================================================= */
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+img {
+  display: block;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   Selection
+   ========================================================= */
+
+::selection {
+  background: #cfe8dc;
+  color: #123c2d;
+}
+
+/* =========================================================
+   Scrollbars
+   ========================================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5cf transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #cbd5cf;
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #aebbb3;
+}
+
+/* =========================================================
+   Utility — visually hidden content
+   ========================================================= */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   Reduced motion accessibility
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 232px;
+  }
+}
+
+/* =========================================================
+   Mobile
+   ========================================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* =========================================================
+   Small mobile
+   ========================================================= */
+
+@media (max-width: 480px) {
+  :root {
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+  }
+
+  body {
+    font-size: 15px;
+  }
+}
+
+/* =========================================================
+   LANDLENS — FINAL GLOBAL POLISH
+   Safe visual enhancement only
+   ========================================================= */
+
+button,
+a,
+input,
+select,
+textarea {
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease,
+    opacity 160ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9aa59f;
+  opacity: 1;
+}
+
+::selection {
+  background: #d5ebe0;
+  color: #123c2d;
+}
+
+/* Cleaner browser defaults */
+input[type="file"] {
+  font-family: inherit;
+}
+
+img {
+  user-select: none;
+}
+
+/* Professional page transitions */
+@media (prefers-reduced-motion: no-preference) {
+  main,
+  section {
+    animation: landlens-fade-in 220ms ease-out;
+  }
+}
+
+@keyframes landlens-fade-in {
+  from {
+    opacity: 0.96;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Better mobile tap targets */
+@media (max-width: 768px) {
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }

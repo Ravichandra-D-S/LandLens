@@ -2,3 +2,6 @@ Flask
 flask-cors
 pytesseract
 Pillow
+PyMuPDF
+supabase
+python-dotenv

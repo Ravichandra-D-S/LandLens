@@ -26,3 +26,10 @@ dist-ssr
 backend/venv/
 __pycache__/
 *.pyc
+# Environment secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
