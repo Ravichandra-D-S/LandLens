@@ -27,6 +27,8 @@ import {
 } from '../services/api'
 
 import './Dashboard.css'
+import './LandLensTheme.css'
+import ThemeToggle from './ThemeToggle'
 
 type Page =
   | 'dashboard'
@@ -2131,11 +2133,13 @@ const handleFileUpload = async (file: File) => {
           </div>
 
           <div className="topbar-right">
-            <span className="system-status">
-              <span className="system-status-dot" />
-              System Online
-            </span>
-          </div>
+  <ThemeToggle />
+
+  <span className="system-status">
+    <span className="system-status-dot" />
+    System Online
+  </span>
+</div>
         </header>
 
         <main className="dashboard-page">
