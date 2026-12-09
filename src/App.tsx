@@ -144,7 +144,7 @@ function App() {
   }
 
   if (page === 'dashboard') {
-    return <Dashboard />
+    return <Dashboard onExitWorkspace={() => setPage('home')} />
   }
 
   if (page === 'login') {

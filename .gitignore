@@ -33,3 +33,8 @@ __pycache__/
 backend/.env
 backend/.env.*
 !backend/.env.example
+
+# Environment variables
+.env
+.env.*
+!.env.example

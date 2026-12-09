@@ -1,0 +1,160 @@
+/* ==========================================================================
+   LandLens Design System — Tokens & Theme Foundation
+   Palette: Deep Navy, Charcoal, Emerald Green, Muted Sage & Crisp Neutrals
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Brand — Emerald & Sage */
+  --ll-emerald-50: #ecfdf5;
+  --ll-emerald-100: #d1fae5;
+  --ll-emerald-200: #a7f3d0;
+  --ll-emerald-500: #10b981;
+  --ll-emerald-600: #0e7c5b;
+  --ll-emerald-700: #0a6449;
+  --ll-emerald-800: #084f39;
+
+  --ll-primary: #0e7c5b;
+  --ll-primary-hover: #0a6449;
+  --ll-primary-active: #084f39;
+  --ll-primary-soft: #e7f4ef;
+  --ll-primary-border: #b8e0d0;
+  --ll-on-primary: #ffffff;
+
+  /* Brand — Deep Navy & Sage Accents */
+  --ll-navy: #0f1b2d;
+  --ll-navy-soft: #e9eef5;
+  --ll-sage: #5c7a6d;
+  --ll-sage-soft: #eef3f0;
+
+  /* Surfaces */
+  --ll-bg: #f4f7f6;
+  --ll-bg-subtle: #edf2f0;
+  --ll-surface: #ffffff;
+  --ll-surface-elevated: #ffffff;
+  --ll-surface-muted: #f8faf9;
+  --ll-surface-hover: #f1f6f4;
+  --ll-overlay: rgba(11, 18, 30, 0.45);
+
+  /* Borders */
+  --ll-border: #e1e8e4;
+  --ll-border-subtle: #ebf0ed;
+  --ll-border-strong: #c9d4ce;
+
+  /* Typography Colors */
+  --ll-text: #0f172a;
+  --ll-text-secondary: #475569;
+  --ll-text-muted: #64748b;
+  --ll-text-subtle: #94a3b8;
+
+  /* Semantic Status */
+  --ll-success: #047857;
+  --ll-success-bg: #ecfdf5;
+  --ll-success-border: #a7f3d0;
+
+  --ll-warning: #92400e;
+  --ll-warning-bg: #fffbeb;
+  --ll-warning-border: #fde68a;
+
+  --ll-info: #1d4ed8;
+  --ll-info-bg: #eff6ff;
+  --ll-info-border: #bfdbfe;
+
+  --ll-danger: #b91c1c;
+  --ll-danger-bg: #fef2f2;
+  --ll-danger-border: #fecaca;
+
+  /* Focus Ring */
+  --ll-focus-ring: 0 0 0 3px rgba(14, 124, 91, 0.22);
+
+  /* Shadows */
+  --ll-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ll-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --ll-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --ll-shadow-lg: 0 20px 44px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.05);
+
+  /* Spacing & Radii */
+  --ll-radius-xs: 6px;
+  --ll-radius-sm: 8px;
+  --ll-radius-md: 12px;
+  --ll-radius-lg: 16px;
+  --ll-radius-full: 9999px;
+
+  /* Layout Dimensions */
+  --ll-sidebar-width: 256px;
+  --ll-sidebar-collapsed-width: 72px;
+  --ll-topbar-height: 62px;
+  --ll-content-max-width: 1440px;
+
+  /* Typography */
+  --ll-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --ll-font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  /* Motion */
+  --ll-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ll-transition-fast: 140ms var(--ll-ease);
+  --ll-transition-normal: 200ms var(--ll-ease);
+  --ll-transition-slow: 280ms var(--ll-ease);
+}
+
+:root[data-landlens-theme='dark'] {
+  color-scheme: dark;
+
+  --ll-primary: #10b981;
+  --ll-primary-hover: #059669;
+  --ll-primary-active: #047857;
+  --ll-primary-soft: rgba(16, 185, 129, 0.14);
+  --ll-primary-border: rgba(16, 185, 129, 0.34);
+  --ll-on-primary: #062118;
+
+  --ll-navy: #0b111b;
+  --ll-navy-soft: #1a273b;
+  --ll-sage: #7ea392;
+  --ll-sage-soft: rgba(126, 163, 146, 0.12);
+
+  /* Surfaces — Deep Navy & Charcoal */
+  --ll-bg: #0b111a;
+  --ll-bg-subtle: #0f1723;
+  --ll-surface: #121b28;
+  --ll-surface-elevated: #172233;
+  --ll-surface-muted: #141f2e;
+  --ll-surface-hover: #1a273a;
+  --ll-overlay: rgba(4, 8, 14, 0.68);
+
+  /* Borders */
+  --ll-border: #223044;
+  --ll-border-subtle: #1b2738;
+  --ll-border-strong: #31445f;
+
+  /* Typography Colors */
+  --ll-text: #eef3f8;
+  --ll-text-secondary: #a5b5c8;
+  --ll-text-muted: #788ba3;
+  --ll-text-subtle: #55677e;
+
+  /* Semantic Status */
+  --ll-success: #34d399;
+  --ll-success-bg: rgba(16, 185, 129, 0.14);
+  --ll-success-border: rgba(16, 185, 129, 0.3);
+
+  --ll-warning: #fbbf24;
+  --ll-warning-bg: rgba(245, 158, 11, 0.14);
+  --ll-warning-border: rgba(245, 158, 11, 0.3);
+
+  --ll-info: #60a5fa;
+  --ll-info-bg: rgba(59, 130, 246, 0.14);
+  --ll-info-border: rgba(59, 130, 246, 0.3);
+
+  --ll-danger: #f87171;
+  --ll-danger-bg: rgba(239, 68, 68, 0.14);
+  --ll-danger-border: rgba(239, 68, 68, 0.3);
+
+  --ll-focus-ring: 0 0 0 3px rgba(16, 185, 129, 0.28);
+
+  --ll-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --ll-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --ll-shadow-md: 0 10px 26px rgba(0, 0, 0, 0.36);
+  --ll-shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.48);
+}

@@ -1,45 +1,12 @@
-import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
+import { useTheme } from '../hooks/useTheme'
 
-type Theme = 'light' | 'dark'
-
-function getInitialTheme(): Theme {
-  try {
-    const savedTheme = localStorage.getItem('landlens-theme')
-
-    if (savedTheme === 'dark' || savedTheme === 'light') {
-      return savedTheme
-    }
-  } catch {
-    // Use light mode if browser storage is unavailable.
-  }
-
-  return 'light'
+type ThemeToggleProps = {
+  compact?: boolean
 }
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
-
-  useEffect(() => {
-    document.documentElement.setAttribute(
-      'data-landlens-theme',
-      theme
-    )
-
-    try {
-      localStorage.setItem('landlens-theme', theme)
-    } catch {
-      // The theme still works for the current session.
-    }
-  }, [theme])
-
-  const toggleTheme = () => {
-    setTheme((currentTheme) =>
-      currentTheme === 'light' ? 'dark' : 'light'
-    )
-  }
-
-  const isDark = theme === 'dark'
+export default function ThemeToggle({ compact = false }: ThemeToggleProps) {
+  const { isDark, toggleTheme } = useTheme()
 
   return (
     <button
@@ -49,9 +16,8 @@ export default function ThemeToggle() {
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
     >
-      {isDark ? <Sun size={17} /> : <Moon size={17} />}
-
-      <span>{isDark ? 'Light mode' : 'Dark mode'}</span>
+      {isDark ? <Sun size={16} /> : <Moon size={16} />}
+      {!compact && <span>{isDark ? 'Light' : 'Dark'}</span>}
     </button>
   )
 }

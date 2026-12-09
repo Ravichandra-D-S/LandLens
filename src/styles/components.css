@@ -1,0 +1,468 @@
+/* ==========================================================================
+   LandLens Design System — Reusable UI Primitives
+   ========================================================================== */
+
+/* ---- Buttons ---- */
+.ll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--ll-radius-sm);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--ll-transition-fast),
+    border-color var(--ll-transition-fast),
+    color var(--ll-transition-fast),
+    box-shadow var(--ll-transition-fast),
+    transform var(--ll-transition-fast);
+}
+
+.ll-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ll-focus-ring);
+}
+
+.ll-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ll-btn-sm {
+  height: 32px;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+.ll-btn-md {
+  height: 38px;
+  padding: 0 15px;
+  font-size: 13.5px;
+}
+
+.ll-btn-lg {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+
+.ll-btn-primary {
+  background: var(--ll-primary);
+  color: var(--ll-on-primary);
+  border-color: var(--ll-primary);
+  box-shadow: var(--ll-shadow-xs);
+}
+
+.ll-btn-primary:hover:not(:disabled) {
+  background: var(--ll-primary-hover);
+  border-color: var(--ll-primary-hover);
+  box-shadow: var(--ll-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.ll-btn-secondary {
+  background: var(--ll-surface);
+  color: var(--ll-text);
+  border-color: var(--ll-border);
+  box-shadow: var(--ll-shadow-xs);
+}
+
+.ll-btn-secondary:hover:not(:disabled) {
+  background: var(--ll-surface-hover);
+  border-color: var(--ll-border-strong);
+}
+
+.ll-btn-ghost {
+  background: transparent;
+  color: var(--ll-text-secondary);
+}
+
+.ll-btn-ghost:hover:not(:disabled) {
+  background: var(--ll-surface-hover);
+  color: var(--ll-text);
+}
+
+.ll-btn-danger {
+  background: var(--ll-danger-bg);
+  color: var(--ll-danger);
+  border-color: var(--ll-danger-border);
+}
+
+.ll-btn-danger:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+/* ---- Cards & Surfaces ---- */
+.ll-card {
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  border-radius: var(--ll-radius-md);
+  box-shadow: var(--ll-shadow-xs);
+}
+
+.ll-card-interactive {
+  transition:
+    border-color var(--ll-transition-fast),
+    box-shadow var(--ll-transition-fast),
+    transform var(--ll-transition-fast);
+}
+
+.ll-card-interactive:hover {
+  border-color: var(--ll-border-strong);
+  box-shadow: var(--ll-shadow-sm);
+}
+
+/* ---- Status Badges ---- */
+.ll-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--ll-radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ll-badge-verified {
+  color: var(--ll-success);
+  background: var(--ll-success-bg);
+  border-color: var(--ll-success-border);
+}
+
+.ll-badge-review {
+  color: var(--ll-warning);
+  background: var(--ll-warning-bg);
+  border-color: var(--ll-warning-border);
+}
+
+.ll-badge-processing {
+  color: var(--ll-info);
+  background: var(--ll-info-bg);
+  border-color: var(--ll-info-border);
+}
+
+.ll-badge-neutral {
+  color: var(--ll-text-secondary);
+  background: var(--ll-surface-muted);
+  border-color: var(--ll-border);
+}
+
+/* ---- Form Inputs & Controls ---- */
+.ll-input,
+.ll-select,
+.ll-textarea {
+  width: 100%;
+  background: var(--ll-surface);
+  color: var(--ll-text);
+  border: 1px solid var(--ll-border);
+  border-radius: var(--ll-radius-sm);
+  font-size: 13.5px;
+  transition:
+    border-color var(--ll-transition-fast),
+    box-shadow var(--ll-transition-fast),
+    background-color var(--ll-transition-fast);
+}
+
+.ll-input,
+.ll-select {
+  height: 38px;
+  padding: 0 12px;
+}
+
+.ll-textarea {
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.ll-input:focus,
+.ll-select:focus,
+.ll-textarea:focus {
+  outline: none;
+  border-color: var(--ll-primary);
+  box-shadow: var(--ll-focus-ring);
+}
+
+.ll-input::placeholder,
+.ll-textarea::placeholder {
+  color: var(--ll-text-subtle);
+}
+
+/* ---- Monospace utility ---- */
+.ll-mono {
+  font-family: var(--ll-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ll-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Skeleton Loaders ---- */
+.ll-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--ll-bg-subtle);
+  border-radius: var(--ll-radius-xs);
+}
+
+.ll-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  animation: ll-shimmer 1.5s infinite;
+}
+
+:root[data-landlens-theme='dark'] .ll-skeleton::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+}
+
+@keyframes ll-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ---- Empty State ---- */
+.ll-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  border: 1px dashed var(--ll-border-strong);
+  border-radius: var(--ll-radius-md);
+  background: var(--ll-surface-muted);
+}
+
+.ll-empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--ll-radius-md);
+  background: var(--ll-primary-soft);
+  color: var(--ll-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.ll-empty-state h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ll-text);
+}
+
+.ll-empty-state p {
+  margin: 0 0 18px;
+  max-width: 420px;
+  font-size: 13.5px;
+  color: var(--ll-text-secondary);
+}
+
+/* ---- Toast Notifications ---- */
+.ll-toast-region {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 380px;
+  width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.ll-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--ll-radius-md);
+  background: var(--ll-surface-elevated);
+  border: 1px solid var(--ll-border);
+  box-shadow: var(--ll-shadow-lg);
+  color: var(--ll-text);
+  animation: ll-toast-in 180ms var(--ll-ease);
+}
+
+.ll-toast-success {
+  border-left: 3px solid var(--ll-success);
+}
+
+.ll-toast-warning {
+  border-left: 3px solid var(--ll-warning);
+}
+
+.ll-toast-error {
+  border-left: 3px solid var(--ll-danger);
+}
+
+.ll-toast-info {
+  border-left: 3px solid var(--ll-primary);
+}
+
+.ll-toast-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ll-toast-success .ll-toast-icon {
+  color: var(--ll-success);
+}
+
+.ll-toast-warning .ll-toast-icon {
+  color: var(--ll-warning);
+}
+
+.ll-toast-error .ll-toast-icon {
+  color: var(--ll-danger);
+}
+
+.ll-toast-info .ll-toast-icon {
+  color: var(--ll-primary);
+}
+
+.ll-toast-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ll-toast-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ll-text);
+}
+
+.ll-toast-message {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--ll-text-secondary);
+  line-height: 1.45;
+}
+
+.ll-toast-close {
+  border: none;
+  background: transparent;
+  color: var(--ll-text-muted);
+  padding: 2px;
+  border-radius: var(--ll-radius-xs);
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.ll-toast-close:hover {
+  color: var(--ll-text);
+  background: var(--ll-surface-hover);
+}
+
+@keyframes ll-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---- Brand Logo ---- */
+.ll-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ll-brand-mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #10946d 0%, #0a6449 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(14, 124, 91, 0.24);
+}
+
+.ll-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ll-brand-name {
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  color: var(--ll-text);
+  line-height: 1.15;
+}
+
+.ll-brand-tagline {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ll-text-muted);
+}
+
+/* ---- Placeholder Banner (for upcoming phases) ---- */
+.ll-placeholder-card {
+  padding: 28px;
+  background: var(--ll-surface);
+  border: 1px solid var(--ll-border);
+  border-radius: var(--ll-radius-lg);
+  box-shadow: var(--ll-shadow-xs);
+}
+
+.ll-placeholder-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--ll-radius-full);
+  background: var(--ll-sage-soft);
+  color: var(--ll-sage);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-skeleton::after {
+    animation: none;
+  }
+  .ll-toast {
+    animation: none;
+  }
+}
