@@ -87,9 +87,6 @@ ALLOWED_STATUSES = {"Verified", "Needs Review", "Processing"}
 import re
 
 
-ALLOWED_STATUSES = {"Verified", "Needs Review", "Processing"}
-
-
 def extract_value_from_line(lines, index, label_pattern=None):
     """Extract a value after a label, with or without a colon."""
     line = lines[index].strip()
@@ -139,6 +136,10 @@ def normalize_document_date(value):
         "%d/%m/%Y",
         "%d-%m-%Y",
         "%d.%m.%Y",
+        "%B %d, %Y",
+        "%B %d %Y",
+        "%b %d, %Y",
+        "%b %d %Y",
     ]
 
     for date_format in formats:
@@ -150,8 +151,11 @@ def normalize_document_date(value):
 
     return value
 def extract_land_fields(text):
-    """Extract all 12 land record fields from OCR text."""
+    """Extract LandLens-supported fields from common RTC/Pahani OCR layouts.
 
+    Handles both label:value documents and paired two-column RTC headings where
+    OCR emits a heading row followed by a values row.
+    """
     fields = {
         "owner_name": None,
         "survey_number": None,
@@ -166,92 +170,159 @@ def extract_land_fields(text):
         "latitude": None,
         "longitude": None,
     }
-    
 
     if not text:
-       
-        
         return fields
 
-    
-
     lines = [line.strip() for line in text.splitlines() if line.strip()]
+    normalized_lines = [re.sub(r"\s+", " ", line).strip() for line in lines]
 
-    # Label patterns for the supported fields.
-    label_patterns = {
+    # Infer document type from the title, when present.
+    title_match = re.search(r"\b(RTC|PAHANI)\b", text, flags=re.IGNORECASE)
+    if title_match:
+        fields["document_type"] = title_match.group(1).upper()
+
+    def find_heading_value(heading_pattern, value_pattern=None):
+        """Return the next line's values after a matching heading row."""
+        for i, line in enumerate(normalized_lines):
+            if re.search(heading_pattern, line, flags=re.IGNORECASE):
+                if i + 1 < len(normalized_lines):
+                    value_line = normalized_lines[i + 1]
+                    if value_pattern:
+                        match = re.search(value_pattern, value_line, flags=re.IGNORECASE)
+                        if match:
+                            return match.group(1).strip()
+                    return value_line
+        return None
+
+    # Paired-column RTC/Pahani layout. Values are split by field-specific
+    # shapes, rather than assuming the next line is a single field's value.
+    owner_row = find_heading_value(r"OWNER\s*NAME\s+SURNOC\s*NUMBER")
+    if owner_row:
+        match = re.match(r"^(.*?)\s+\d+\s*$", owner_row)
+        if match:
+            fields["owner_name"] = match.group(1).strip()
+        else:
+            fields["owner_name"] = owner_row.strip()
+
+    # OCR may separate "SURVEY NUMBER" and "RECORD YEAR" onto two
+    # heading lines; scan a few following lines for the first numeric value.
+    for i, line in enumerate(normalized_lines):
+        if re.search(r"SURVEY\s*NUMBER", line, flags=re.IGNORECASE):
+            for candidate in normalized_lines[i + 1:i + 4]:
+                if re.search(r"RECORD\s*YEAR", candidate, flags=re.IGNORECASE):
+                    continue
+                match = re.match(r"^([0-9]+(?:/[0-9A-Za-z-]+)?)\b", candidate)
+                if match:
+                    fields["survey_number"] = match.group(1).strip()
+                    break
+            if fields["survey_number"]:
+                break
+
+    village_row = find_heading_value(r"VILLAGE\s+KHATA\s*NUMBER")
+    if village_row:
+        match = re.match(r"^(.*?)\s+\d+\s*$", village_row)
+        if match:
+            fields["village"] = match.group(1).strip()
+
+    district_row = find_heading_value(r"DISTRICT\s+LAND\s*CLASSIFICATION")
+    if district_row:
+        # In this sample RTC layout, district is the first word.
+        fields["district"] = district_row.split(maxsplit=1)[0].strip()
+
+    taluk_row = find_heading_value(r"TALUK\s+ CROP\s*DETAILS|TALUK\s+CROP\s*DETAILS")
+    if taluk_row:
+        fields["taluk"] = taluk_row.split(maxsplit=1)[0].strip()
+
+    hobli_row = find_heading_value(r"HOBLI\s+WATER\s*SOURCE")
+    if hobli_row:
+        fields["hobli"] = hobli_row.split(maxsplit=1)[0].strip()
+
+    # Land extent may share the value row with Father's Name in a two-column
+    # layout, e.g. "Shankarappa Angadi 6 Acres and 10 Guntas".
+    extent_value = None
+    for i, line in enumerate(normalized_lines):
+        if re.search(r"LAND\s*EXTENT", line, flags=re.IGNORECASE):
+            if i + 1 < len(normalized_lines):
+                value_line = normalized_lines[i + 1]
+                extent_match = re.search(
+                    r"\d+(?:\.\d+)?\s*(?:Acres?|Guntas?|Hectares?)(?:\s*(?:and|,|&)\s*\d+(?:\.\d+)?\s*(?:Acres?|Guntas?))*",
+                    value_line,
+                    flags=re.IGNORECASE,
+                )
+                if extent_match:
+                    extent_value = extent_match.group(0).strip()
+                else:
+                    extent_value = value_line.strip()
+            break
+    if extent_value:
+        fields["area"] = extent_value
+        unit_match = re.search(r"\b(Acres?|Guntas?|Hectares?)\b", extent_value, flags=re.IGNORECASE)
+        if unit_match:
+            fields["area_unit"] = unit_match.group(1).capitalize()
+
+    date_row = find_heading_value(r"HISSA\s*NUMBER\s+DOCUMENT\s*DATE")
+    if date_row:
+        # Hissa number precedes a human-readable date; capture the date portion.
+        match = re.search(
+            r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}\b",
+            date_row,
+            flags=re.IGNORECASE,
+        )
+        if match:
+            fields["document_date"] = normalize_document_date(match.group(0))
+
+    # Fallback for other document layouts: inline labels and label-on-one-line
+    # followed by a value. Only fill fields not already extracted above.
+    fallback_patterns = {
         "owner_name": r"Owner\s*Name|ಮಾಲೀಕರ\s*ಹೆಸರು",
         "survey_number": r"Survey\s*Number|Survey\s*No\.?|ಸರ್ವೆ\s*ಸಂಖ್ಯೆ",
         "village": r"Village|ಗ್ರಾಮ",
         "district": r"District|ಜಿಲ್ಲೆ",
         "taluk": r"Taluk|ತಾಲೂಕು",
         "hobli": r"Hobli|ಹೋಬಳಿ",
-        "area": r"Land\s*Area|Area",
+        "area": r"Land\s*Extent|Land\s*Area|Area|Extent|ವಿಸ್ತೀರ್ಣ",
         "area_unit": r"Area\s*Unit|Unit",
-        "document_type": r"Document\s*Type",
         "document_date": r"Document\s*Date",
         "latitude": r"Latitude|Lat",
         "longitude": r"Longitude|Long",
     }
 
-    for index, line in enumerate(lines):
-        for field_name, label_pattern in label_patterns.items():
+    for field_name, label_pattern in fallback_patterns.items():
+        if fields[field_name] is not None:
+            continue
 
-            if fields[field_name] is not None:
-                continue
-
+        for i, line in enumerate(normalized_lines):
             match = re.search(
                 rf"^\s*(?:{label_pattern})\s*:?\s*(.*?)\s*$",
                 line,
-                flags=re.IGNORECASE
+                flags=re.IGNORECASE,
             )
-
             if not match:
                 continue
 
             value = match.group(1).strip()
-
-            if not value:
-                value = extract_value_from_line(
-                    lines,
-                    index,
-                    label_pattern
-                )
+            if not value and i + 1 < len(normalized_lines):
+                next_line = normalized_lines[i + 1]
+                # Don't mistakenly assign another heading as a field value.
+                if not re.search(
+                    r"\b(OWNER\s*NAME|SURVEY\s*NUMBER|VILLAGE|DISTRICT|TALUK|HOBLI|DOCUMENT\s*DATE|LAND\s*EXTENT)\b",
+                    next_line,
+                    flags=re.IGNORECASE,
+                ):
+                    value = next_line
 
             if value:
+                if field_name == "document_date":
+                    value = normalize_document_date(value)
                 fields[field_name] = value
+                break
 
-                
+    if fields["document_date"]:
+        fields["document_date"] = normalize_document_date(fields["document_date"])
 
     return fields
 
-
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
-
-    label_map = {
-        "owner_name": ("owner", "ಮಾಲೀಕರ ಹೆಸರು", "ಹಕ್ಕುದಾರ"),
-        "survey_number": ("survey", "ಸರ್ವೆ", "ಸರ್ವೇ"),
-        "village": ("village", "ಗ್ರಾಮ"),
-        "district": ("district", "ಜಿಲ್ಲೆ"),
-        "taluk": ("taluk", " ತಾಲೂಕು", "ತಾಲೂಕು"),
-        "hobli": ("hobli", "ಹೋಬಳಿ"),
-        "area": ("area", "extent", "ವಿಸ್ತೀರ್ಣ"),
-    }
-
-    for index, line in enumerate(lines):
-        lower_line = line.lower()
-
-        for field, labels in label_map.items():
-            if any(label.lower() in lower_line for label in labels):
-                value = extract_value_from_line(lines, index)
-                if value:
-                    fields[field] = value
-                    break
-
-    fields["document_date"] = normalize_document_date(
-        fields["document_date"]
-    )
-    print("DATE DEBUG:", repr(fields["document_date"]))
-    return fields
 
 
 def validate_land_fields(fields):
