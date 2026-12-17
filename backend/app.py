@@ -276,7 +276,7 @@ def extract_land_fields(text):
     # followed by a value. Only fill fields not already extracted above.
     fallback_patterns = {
         "owner_name": r"Owner\s*Name|ಮಾಲೀಕರ\s*ಹೆಸರು",
-        "survey_number": r"Survey\s*Number|Survey\s*No\.?|ಸರ್ವೆ\s*ಸಂಖ್ಯೆ",
+        "survey_number": r"Survey\s*Number|Survey\s*No\.?|ಸರ್ವೆ\s*ಸ[ಂ೦]ಖ್ಯೆ",
         "village": r"Village|ಗ್ರಾಮ",
         "district": r"District|ಜಿಲ್ಲೆ",
         "taluk": r"Taluk|ತಾಲೂಕು",
